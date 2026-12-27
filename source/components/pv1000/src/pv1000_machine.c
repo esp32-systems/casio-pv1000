@@ -226,8 +226,9 @@ int Z80Execute(int cycles) { return Z80ExecuteInstructions(cycles); }
 //      The debugger's lines : the ASIC's registers, the line and the interrupt.
 //
 static void _DebugInfo(int line,char *buffer) {
-    if (line == 0) sprintf(buffer,"FC%02X FE%02X FF%02X",ASICGetRegister(4),ASICGetRegister(6),ASICGetRegister(7));
-    if (line == 1) sprintf(buffer,"LN%03d FD%02X IRQ%d X%02X",currentLine,ASICGetRegister(5),ASICIRQ() ? 1 : 0,ASICGetEnhanced(0));
+    if (line == 0) sprintf(buffer,"FC\t%02X %02X %02X %02X",ASICGetRegister(4),ASICGetRegister(5),ASICGetRegister(6),ASICGetRegister(7));
+    if (line == 1) sprintf(buffer,"EX\t%02X\tLN\t%d",ASICGetEnhanced(0),currentLine);
+    if (line == 2) sprintf(buffer,"RQ\t%d",ASICIRQ() ? 1 : 0);
 }
 
 static uint8_t _DebugPeek(uint16_t address) {
@@ -377,6 +378,9 @@ int PVFastCycles(void) { return fastCycles; }
  * @param[in]  draw  Draw it
  */
 void PVRunFrame(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     ASICSkipDrawing(!draw);
     uint64_t start = COMClockMicroseconds();
     PROFILE_START();

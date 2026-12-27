@@ -109,44 +109,28 @@ Scroll Lock stops the Z80 and shows the debugger: the registers (with the altern
 
 | Key | |
 | --- | --- |
-| F5, Scroll Lock | Run (until Scroll Lock or a breakpoint) |
+| F5, Escape, Scroll Lock | Run (until Scroll Lock or a breakpoint) |
 | F7 | Step one instruction |
 | F8 | Step over (CALL, RST, DJNZ and the repeating block instructions) |
 | F9 | Set a breakpoint at the code address |
 | F2 | Code address back to PC |
 | F1 | Reset |
 | 0–9, A–F | Type a code address; with Shift or Ctrl, the memory address |
+| Up, Down | The memory, a screenful back or on |
 | Tab (held) | Show the PV-1000's display |
 
 `-debug` starts the PC version in the debugger.
 
-## control.py
+## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from the PC. On the board it uses the USB-C port that the log uses (`/dev/ttyACM0` by default, `--port` for another). On the PC, start the emulator with `-control` and give control.py `-r`.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
-python3 source/scripts/control.py put disks/Pooyan.bin       copy a game to the board's SD card
-python3 source/scripts/control.py cart Pooyan.bin           put a cartridge in, and reset
-python3 source/scripts/control.py joy 1 start 10            hold Start for 10 frames
-python3 source/scripts/control.py shot pooyan.png           save the display
-python3 source/scripts/control.py -r ports                  the chip's registers, on the PC
+control.py try Pooyan.bin   copy a game to the SD card, and start it
+control.py joy start:10     hold Start for 10 frames
+control.py ports            the chip's registers
+control.py shot             save the display, as shot.png
 ```
-
-| Command | Does |
-| --- | --- |
-| `ls`, `get`, `put`, `rm`, `mv`, `mkdir` | Files on the SD card (the storage) |
-| `cart [file]` | Put a cartridge in and reset; with no file, take it out; `cart ?` shows which is in |
-| `reset`, `pause`, `resume` | Reset, stop and start the PV-1000 |
-| `run <frames>`, `status` | Run that many frames, then pause; paused or not, and the frame count |
-| `joy <player> <buttons> [frames]` | Hold buttons, joined with `+`: `up down left right b1 b2 select start` (`none` lets go) |
-| `ports` | The chip's registers $F8–$FF, the interrupt, the line and the frame |
-| `regs [reg=value …]`, `peek`, `poke` | The Z80's registers and memory (only the RAM can be poked) |
-| `shot [local]` | The display, as a PNG file (or a .ppm), 1280 × 720 |
-| `key <keys>`, `menu` | Press keys, joined with `+` (`ctrl+f12`) ; what the menu shows |
-| `speed [n]` | Show or set the speed: 1 to 16, 0 for flat out |
-| `bench [seconds]`, `cores [seconds] [speed]` | The board's speed flat out, and how its two cores' time is spent |
-
-`control.py -h` lists them all. Numbers are hex (`$` or `0x` may go first; `#` for decimal).
 
 # The joysticks
 
