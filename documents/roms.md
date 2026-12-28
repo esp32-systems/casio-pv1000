@@ -1,6 +1,6 @@
 # ROMs
 
-**The PV-1000 needs none.** The console has no ROM of its own : what is in the cartridge is all there is. So nothing goes in `/roms/casio-pv1000` on the SD card, there is no `getroms.py`, and the emulator starts without any.
+**The PV-1000 needs none.** The console has no ROM of its own : what is in the cartridge is all there is. So nothing goes in `/casio-pv1000/system` on the SD card, there is no `getroms.py`, and the emulator starts without any.
 
 ## Cartridges
 
