@@ -49,6 +49,7 @@
 #define COLOUR_INK      (0xFFFFFF)
 #define COLOUR_TITLE    (0xFFFF40)
 #define COLOUR_DIM      (0x80C0FF)
+#define COLOUR_OTHER    (0x808080)
 
 extern uint8_t debuggerFont[];                                                      // 5 x 7, $20-$7F
 
@@ -57,6 +58,7 @@ enum { ITEM_CART,ITEM_RESET,ITEM_SPEED,ITEM_COUNT };
 typedef struct {
     char name[FS_MAXFILENAMESIZE+1];
     bool isDirectory;
+    bool isOther;                                                                   // Not a cartridge
 } ENTRY;
 
 static bool open = false,releasing = false,browsing = false;
@@ -91,6 +93,7 @@ static bool _Matches(const char *name) {
 static int _Compare(const void *a,const void *b) {
     const ENTRY *ea = a,*eb = b;
     if (ea->isDirectory != eb->isDirectory) return ea->isDirectory ? -1 : 1;
+    if (ea->isOther != eb->isOther) return ea->isOther ? 1 : -1;
     return strcasecmp(ea->name,eb->name);
 }
 
@@ -100,9 +103,10 @@ static int _Compare(const void *a,const void *b) {
 static void _ReadDirectory(void) {
     entryCount = 0;
     strcpy(entries[entryCount].name,"(no cartridge)");
+    entries[entryCount].isOther = false;
     entries[entryCount++].isDirectory = false;
     specialCount = entryCount;
-    if (strcmp(directory,"/") != 0) { strcpy(entries[entryCount].name,"..");entries[entryCount++].isDirectory = true; }
+    if (strcmp(directory,"/") != 0) { strcpy(entries[entryCount].name,"..");entries[entryCount].isOther = false;entries[entryCount++].isDirectory = true; }
     int first = entryCount;
     int32_t h = FSOpenDirectory(directory);
     if (h >= 0) {
@@ -110,7 +114,9 @@ static void _ReadDirectory(void) {
         int32_t e;
         while (entryCount < MAX_ENTRIES && ((e = FSReadDirectory(h,&info)) == 0 || e == FSERR_BADNAME)) {
             if (e != 0 || info.name[0] == '.') continue;
-            if (!info.isDirectory && !_Matches(info.name)) continue;
+            const bool isOther = !info.isDirectory && !_Matches(info.name);         // Those are shown as well, in grey, after the rest
+            if (isOther && entryCount >= MAX_ENTRIES * 3 / 4) continue;
+            entries[entryCount].isOther = isOther;
             strcpy(entries[entryCount].name,info.name);
             entries[entryCount++].isDirectory = info.isDirectory;
         }
@@ -200,7 +206,7 @@ static void _DrawBrowse(void) {
         if (n < entryCount) {
             snprintf(line,sizeof(line)," %s%s",entries[n].name,entries[n].isDirectory ? "/" : "");
             line[COLUMNS] = '\0';
-            _Print(2 + i,line,COLOUR_INK);
+            _Print(2 + i,line,entries[n].isOther ? COLOUR_OTHER : COLOUR_INK);
             inverse[2 + i] = (n == selected);
         } else {
             _Print(2 + i,"",COLOUR_INK);
@@ -228,7 +234,7 @@ static void _Draw(void) {
     for (int row = 0;row < ROWS;row++) {
         if (strcmp(shownText[row],text[row]) == 0 && shownInk[row] == ink[row] && shownInverse[row] == inverse[row]) continue;
         uint32_t fg = ink[row],bg = COLOUR_PAPER;
-        if (inverse[row]) { fg = COLOUR_PAPER;bg = COLOUR_INK; }
+        if (inverse[row]) { fg = (fg == COLOUR_OTHER) ? COLOUR_OTHER : COLOUR_PAPER;bg = COLOUR_INK; }
         for (int col = 0;col < COLUMNS;col++) _DrawCharacter(fb,col,row,text[row][col],fg,bg);
         DSPFlush(BOX_Y + (row + 1) * CELL_H,CELL_H);
         strcpy(shownText[row],text[row]);shownInk[row] = ink[row];shownInverse[row] = inverse[row];
@@ -272,6 +278,7 @@ static void _StartBrowse(void) {
 
 static void _ChooseFile(void) {
     ENTRY *e = &entries[selected];
+    if (e->isOther) return;
     char name[FS_MAXFILENAMESIZE+1];
     if (selected < specialCount) { PVInsertCartridge(NULL);_Close();return; }
     if (strcmp(e->name,"..") == 0) {
