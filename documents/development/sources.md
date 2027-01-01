@@ -20,7 +20,7 @@ The emulator was written from the documents and information below. No code was c
 | commander-x16, `2750120` (the owner's) | common, display, usb, hid, keyboard, sound, storage, roms, network, the build and the runtime. **One addition** : `DSPRowOutputSpans()`, in `display` and the runtime's `render.c`, which was here before. It copies only the changed parts of a line, by the CPU |
 | aquarius-plus, `9bd64d0` (the owner's) | The Z80, its debugger and `z80gen.py` ; the menu, settings and much of `control` and `control.py` |
 | enterprise-plus, c65-emulator (the owner's) | What this was first made from |
-| "Decoding Z80 Opcodes", by Cristian Dinu : http://www.z80.info/decoding.htm | The x/y/z/p/q opcode structure that `source/scripts/z80gen.py` uses to generate the Z80 |
+| "Decoding Z80 Opcodes", by Cristian Dinu : http://www.z80.info/decoding.htm | The x/y/z/p/q opcode structure that the Z80 was first generated from |
 | "The Undocumented Z80 Documented", by Sean Young | The undocumented instructions and flags (bits 3 and 5, MEMPTR, block instructions) |
 | ZEXDOC and ZEXALL, by Frank Cringle (the Z80 instruction exercisers) | Testing the Z80 : every ZEXDOC and ZEXALL test passes |
 

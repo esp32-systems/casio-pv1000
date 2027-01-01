@@ -17,7 +17,7 @@ It follows the reference design, `/aux/systems/common/reference.md`, and `/aux/s
 | `source/pv1000` | The application : options, keys, menu, settings |
 | `source/components/pv1000` | The machine : `_machine` (memory, ports, a frame), `_run` (frames at the right speed), `_joystick`, `_media` (cartridges), `_profile` |
 | `source/components/asic` | The µPD65010 : video, sound, interrupts |
-| `source/components/z80` | The Aquarius+'s |
+| `source/shared/parts/z80` | The Aquarius+'s |
 | The other components | The X16's, but for one function in `display` (`sources.md`) |
 | `source/demo` | The enhancements' demos, and their test |
 
