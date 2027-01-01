@@ -18,7 +18,7 @@
 # *******************************************************************************************
 
 ROOT    = ../..
-FONT    = $(ROOT)/source/components/common/src/font.c
+FONT    = $(ROOT)/source/shared/systems/common/src/font.c
 OUTDIR  = $(ROOT)/disks/demo
 CART    = $(OUTDIR)/tilemask.bin
 TEST    = $(OUTDIR)/enhtest.bin
