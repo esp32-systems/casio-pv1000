@@ -10,7 +10,7 @@
 // *******************************************************************************************
 //
 //      Runs the PV-1000 in real time, 59.30 frames a second. Scroll Lock stops it, in the debugger (the
-//      runtime's -debug starts it stopped), and Print Screen opens the menu. It has no ROM of its own :
+//      runtime's -debug starts it stopped), and Ctrl-F11 opens the menu. It has no ROM of its own :
 //      a cartridge is all there is.
 //
 //      In the runtime, these options can be given too (help.txt) :
@@ -212,7 +212,7 @@ int MAINPROGRAM(void) {
     #ifdef CPU_DEBUGGER
     DBGSetIdle(CTLUpdate);                                                          // Commands work in the debugger too.
     #endif
-    LOG("Casio PV-1000 running : Print Screen the menu, Scroll Lock the debugger");
+    LOG("Casio PV-1000 running : Ctrl-F11 the menu, Scroll Lock the debugger");
     while (COMAppRunning()) {
         PROFILE_START();
         CTLUpdate();                                                                // Commands from control.py

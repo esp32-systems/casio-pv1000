@@ -9,7 +9,7 @@ It is a basic emulation of the hardware, not cycle-exact: the Z80 runs a scanlin
 | | |
 | :-: | --- |
 | **Cartridges** | 8K, 16K and 32K ROMs (`.bin`, `.rom`), and the odd-sized homebrew ones. None are built in: they are loaded from the SD card, or from the PC. |
-| **The menu (Print Screen)** | Choose a cartridge, reset, and the speed (1×, 2×, 4×, 8× or as fast as it will go). The game stops while the menu is open. |
+| **The menu (Ctrl-F11)** | Choose a cartridge, reset, and the speed (1×, 2×, 4×, 8× or as fast as it will go). The game stops while the menu is open. |
 | **The debugger (Scroll Lock)** | The Z80's registers, its code disassembled, memory, and the µPD65010's registers, line and interrupt. Step, step over, run to a breakpoint, reset. |
 | **Joysticks** | Joystick 1 is the arrow keys, Z and X (the buttons), Return (Start) and Space (Select), or USB gamepad 1. Joystick 2 is gamepad 2. |
 | **control.py** | Controls the emulator from the PC, on the board over its USB-C port or on the PC over TCP: copy files to the SD card, change the cartridge, hold buttons, read the registers and memory, take screenshots, measure the speed. |
