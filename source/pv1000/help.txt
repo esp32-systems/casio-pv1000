@@ -5,7 +5,7 @@
   -screenshot <file>   save the display, as a PPM file on the PC, when it closes
   -dump <file>     save memory as the Z80 sees it, 64K, when it closes
   -wav <file>      record the sound, instead of playing it
-  -start <n>       press Start for 10 frames from frame n
+  -pressstart <n>  press Start for 10 frames from frame n
   -portlog         log the writes to the ASIC's ports $FB, $FC, $FE and $FF, and count
                    the notes played
 

@@ -27,6 +27,8 @@ Options go after `ARGS=`, in quotes: `make run ARGS="-cart Pooyan.bin -speed 2"`
 
 | Option | Does |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-cart <file>` | Put a cartridge in (an 8K, 16K or 32K ROM, `.bin` or `.rom`) |
 | `-load <file>` | The same |
 | `-speed <n>` | 1 (real speed, the default) to 16 times ; 0 or `max` for as fast as it will go |
@@ -38,7 +40,7 @@ Options go after `ARGS=`, in quotes: `make run ARGS="-cart Pooyan.bin -speed 2"`
 | `-screenshot <file>` | Save the display, as a PPM file, when it closes |
 | `-dump <file>` | Save the 64K that the Z80 sees, when it closes |
 | `-wav <file>` | Record the sound, and don't play it |
-| `-start <n>` | Hold player 1's Start for 10 frames, from frame n (for testing) |
+| `-pressstart <n>` | Hold player 1's Start for 10 frames, from frame n (for testing) |
 | `-portlog` | Log the writes to the chip's ports $FB, $FC, $FE and $FF, and count the notes played |
 | `--help` | List the options |
 
@@ -48,7 +50,7 @@ A file named on the command line is looked for on the PC first (relative to the 
 build/pv1000 -cart disks/Pooyan.bin
 build/pv1000 -storage disks -cart "Dig Dug.bin"
 build/pv1000 -cart disks/inufoto/cavit.rom -speed 2
-build/pv1000 -headless -speed max -cart disks/Pooyan.bin -start 120 -frames 1200 -screenshot pooyan.png
+build/pv1000 -headless -speed max -cart disks/Pooyan.bin -pressstart 120 -frames 1200 -screenshot pooyan.png
 ```
 
 `make emulator` builds it without running it, and `make emulators` at the top level builds every application.
@@ -183,10 +185,10 @@ Notes:
 
 ## Testing option
 
-`-start <n>` holds player 1's Start for 10 frames, from frame `n`. Use it with `-frames` and `-screenshot` to get a game started without a keyboard, for example:
+`-pressstart <n>` holds player 1's Start for 10 frames, from frame `n`. Use it with `-frames` and `-screenshot` to get a game started without a keyboard, for example:
 
 ```
-build/pv1000 -cart disks/Pooyan.bin -start 120 -frames 1200 -screenshot pooyan.ppm
+build/pv1000 -cart disks/Pooyan.bin -pressstart 120 -frames 1200 -screenshot pooyan.ppm
 ```
 
 ## The launcher

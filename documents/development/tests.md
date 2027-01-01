@@ -10,4 +10,4 @@
 build/pv1000 -headless -storage disks -cart demo/tilemask.bin -speed 0 -frames 400 -screenshot 1.ppm
 ```
 
-To see that a change has altered nothing, run each cartridge with `-speed 0 -frames 1500 -start 300`, `-screenshot` and `-wav`, before and after, and compare the files.
+To see that a change has altered nothing, run each cartridge with `-speed 0 -frames 1500 -pressstart 300`, `-screenshot` and `-wav`, before and after, and compare the files.
