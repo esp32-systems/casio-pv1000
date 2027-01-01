@@ -99,7 +99,7 @@ Print Screen opens it over the display, and the PV-1000 stops until it is closed
 | --- | --- |
 | Reset | The console's reset. The cartridge stays in |
 | Cartridge | Choose one (`.bin` or `.rom`) from the SD card (on the PC, the storage directory), or none. The PV-1000 is reset. Page Up and Page Down move through a long list |
-| Speed | Normal, 2, 4 or 8 times, or Turbo. It is kept, in `pv1000.cfg` (on the SD card, in `/casio-pv1000`) |
+| Speed | Normal, 2, 4 or 8 times, or Turbo. It is kept, in `pv1000.cfg` (on the SD card, in `/software/casio-pv1000`) |
 
 With no cartridge in, the screen is black and the Z80 is stopped.
 

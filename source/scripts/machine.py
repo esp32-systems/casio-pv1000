@@ -30,7 +30,7 @@ FLAGS = ("AF","SZ5H3PNC")
 JOYSTICK = { "up":0x01,"down":0x02,"left":0x04,"right":0x08,                    # JOY's bits
             "b1":0x10,"b2":0x20,"select":0x40,"start":0x80 }
 JOYSTICK_WORD = "JOY"
-START_DIRECTORY = "/casio-pv1000"
+START_DIRECTORY = "/software/casio-pv1000"
 
 @Command("cart [name | -]","what cartridge is in, or change it","media",(0,1))
 def Cart(link,storage,words,args):

@@ -91,7 +91,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/casio-pv1000",&info) >= 0 && info.isDirectory) strcpy(directory,"/casio-pv1000");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/casio-pv1000",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/casio-pv1000");
 }
 
 // *******************************************************************************************
